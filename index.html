@@ -1,0 +1,197 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>10/10 Bukka — Authentic Nigerian Cuisine, Maitama Abuja</title>
+<link rel="stylesheet" href="style.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-left">
+    <a class="brand" href="#">
+      <div class="brand-mark">B</div>
+      <span class="brand-name">10/10 Bukka</span>
+    </a>
+    <div class="nav-links">
+      <a href="#menu">Menu</a>
+      <a href="#loyalty">Loyalty</a>
+      <a href="#about">About</a>
+      <a href="tel:+2348000000000">📞 Call</a>
+    </div>
+  </div>
+  <div class="nav-right">
+    <div class="search-wrap" id="sw">
+      <button class="s-icon-btn" onclick="toggleSrch()">🔍</button>
+      <input type="text" id="srchIn" placeholder="Search menu…" oninput="onSrch()"/>
+    </div>
+    <div class="loyalty-pill" onclick="document.getElementById('loyalty').scrollIntoView({behavior:'smooth'})">
+      ⭐ <span id="navPts">0</span> pts
+    </div>
+    <button class="cart-trigger" onclick="toggleCart()">
+      🛒 Cart <span class="badge" id="cartBadge">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div><div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span></span> Now Open for Online Orders</div>
+    <h1>Real Nigerian Taste,<em>Right at Your Door</em></h1>
+    <p class="hero-sub">From smoky jollof rice to silky pounded yam — order directly from 10/10 Bukka in Maitama, Abuja and have it delivered fresh to you.</p>
+    <div class="hero-ctas">
+      <a href="#menu" class="btn-h btn-hp">🍽 Order Now</a>
+      <a href="#about" class="btn-h btn-hg">About Us →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">500+</div><div class="stat-lbl">Happy Customers</div></div>
+      <div class="stat"><div class="stat-num">4.9★</div><div class="stat-lbl">Average Rating</div></div>
+      <div class="stat"><div class="stat-num">25min</div><div class="stat-lbl">Avg. Prep Time</div></div>
+      <div class="stat"><div class="stat-num">15+</div><div class="stat-lbl">Menu Items</div></div>
+    </div>
+  </div>
+  <div class="hero-scroll">SCROLL<div class="scroll-line"></div></div>
+</section>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="abar">
+  <div class="ascroll">
+    <span class="aitem"><span class="adot">●</span> Free delivery on orders above ₦5,000 within Maitama</span>
+    <span class="aitem"><span class="adot">●</span> New: Banga Soup with Oforidi — try it today!</span>
+    <span class="aitem"><span class="adot">●</span> Earn loyalty points on every order — redeem for discounts</span>
+    <span class="aitem"><span class="adot">●</span> Open daily 8am – 10pm | Use promo <strong>FIRSTORDER</strong> for ₦1,000 off</span>
+    <span class="aitem"><span class="adot">●</span> Free delivery on orders above ₦5,000 within Maitama</span>
+    <span class="aitem"><span class="adot">●</span> New: Banga Soup with Oforidi — try it today!</span>
+    <span class="aitem"><span class="adot">●</span> Earn loyalty points on every order — redeem for discounts</span>
+    <span class="aitem"><span class="adot">●</span> Open daily 8am – 10pm | Use promo <strong>FIRSTORDER</strong> for ₦1,000 off</span>
+  </div>
+</div>
+
+<!-- AI SECTION -->
+<div class="ai-section">
+  <div class="ai-card">
+    <div class="ai-avatar">🤖</div>
+    <div class="ai-body">
+      <div class="ai-lbl"><span></span> AI-Powered Suggestions</div>
+      <h3>Today's Recommended Combos</h3>
+      <p>Our recommendation engine analyses popular pairings, order trends and customer preferences to suggest the best meal combinations for you right now.</p>
+      <div class="ai-chips" id="aiChips"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="msec" id="menu">
+  <div class="sh">
+    <h2>Our Full Menu</h2>
+    <p>Freshly prepared daily from traditional Nigerian recipes — pick your favourites.</p>
+  </div>
+  <div class="mctrl">
+    <div class="cats" id="cats"></div>
+    <select class="srt-sel" id="sortSel" onchange="renderMenu()">
+      <option value="default">Sort: Default</option>
+      <option value="price-asc">Price: Low → High</option>
+      <option value="price-desc">Price: High → Low</option>
+      <option value="rating">Top Rated</option>
+      <option value="popular">Most Popular</option>
+    </select>
+  </div>
+  <div class="mgrid" id="mgrid"></div>
+</section>
+
+<!-- LOYALTY -->
+<section class="lsec" id="loyalty">
+  <div class="lcard">
+    <div class="licon">🌟</div>
+    <div class="linfo">
+      <h3>10/10 Loyalty Rewards</h3>
+      <p>Earn <strong>10 points</strong> for every ₦1,000 spent. Redeem 100 pts for ₦500 off your next order. The more you order, the more you save!</p>
+    </div>
+    <div class="lmeter">
+      <div class="mlbl"><span>Your Points</span><strong id="loyPts">0 pts</strong></div>
+      <div class="mtrack"><div class="mfill" id="loyFill"></div></div>
+      <div class="mnext" id="loyNext">Place an order to start earning</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="asec" id="about">
+  <div class="sh"><h2>Why 10/10 Bukka?</h2><p>More than a restaurant — a taste of home, served with pride.</p></div>
+  <div class="about-grid">
+    <div class="acard"><div class="aico">🍲</div><h3>Authentic Recipes</h3><p>Traditional Nigerian cooking using quality local ingredients for an unmistakable home-cooked flavour.</p></div>
+    <div class="acard"><div class="aico">⚡</div><h3>Fast Ordering</h3><p>Browse, add to cart and checkout in under 2 minutes — no queues, no calls, no hassle.</p></div>
+    <div class="acard"><div class="aico">🔒</div><h3>Secure Payments</h3><p>Pay via card, bank transfer or USSD — your transaction is encrypted and always protected.</p></div>
+    <div class="acard"><div class="aico">🚴</div><h3>Local Delivery</h3><p>Fast delivery across Maitama and surrounding areas. Free delivery on orders above ₦5,000.</p></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="sfooter">
+  <div class="fi">
+    <div class="fbrand">
+      <div class="brand"><div class="brand-mark">B</div><span class="brand-name">10/10 Bukka</span></div>
+      <p>Serving authentic Nigerian cuisine in Maitama, Abuja. Your favourite local restaurant, now online.</p>
+    </div>
+    <div class="fcol">
+      <h4>Navigate</h4>
+      <a href="#menu">Menu</a><a href="#loyalty">Loyalty Programme</a><a href="#about">About Us</a><a href="#">Contact</a>
+    </div>
+    <div class="fcol">
+      <h4>Contact</h4>
+      <a href="tel:+2348000000000">+234 800 000 0000</a>
+      <a href="mailto:hello@1010bukka.ng">hello@1010bukka.ng</a>
+      <a href="#">Maitama, Abuja, Nigeria</a>
+      <a href="#">Mon–Sun: 8am – 10pm</a>
+    </div>
+  </div>
+  <div class="fbot">
+    <p>© 2025 <strong>10/10 Bukka</strong>. All rights reserved.</p>
+    <p>Built for authentic Nigerian cuisine lovers</p>
+  </div>
+</footer>
+
+<!-- MEAL MODAL -->
+<div class="mm-ov" id="mmOv" onclick="if(event.target===this)mmClose()">
+  <div class="mm" id="mmMod"></div>
+</div>
+
+<!-- CART DRAWER -->
+<div class="cart-ov" id="cartOv" onclick="toggleCart()"></div>
+<div class="cart-dr" id="cartDr">
+  <div class="ch">
+    <h2>Your Order</h2>
+    <div class="ch-r">
+      <div class="pts-tag" id="cartPtsTag">+0 pts</div>
+      <button class="cx" onclick="toggleCart()">✕</button>
+    </div>
+  </div>
+  <div class="cbody2" id="cartBody"></div>
+  <div class="promo-row" id="promoRow" style="display:none">
+    <input class="promo-inp" placeholder="Promo code…" id="promoIn"/>
+    <button class="promo-btn" onclick="applyPromo()">Apply</button>
+  </div>
+  <div class="cfoot2" id="cartFoot" style="display:none">
+    <div class="clns" id="cartLns"></div>
+    <button class="co-cta" onclick="openCo()">Proceed to Checkout →</button>
+    <div class="sec-note">🔒 Secured by 256-bit SSL encryption</div>
+  </div>
+</div>
+
+<!-- CHECKOUT -->
+<div class="co-ov" id="coOv" onclick="if(event.target===this)coClose()">
+  <div class="co-mod" id="coMod"></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-c" id="toastC"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
